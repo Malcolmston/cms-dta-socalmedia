@@ -23,6 +23,9 @@ if (isset($_GET['error'])) {
         case 'username_taken':
             echo "<p style='color: red'>Username already taken.</p>";
             break;
+        case 'not_logged_in':
+            echo "<p style='color: red'>You must be logged in to view this page.</p>";
+            break;
         default:
             echo "<p style='color: red'>Unknown error.</p>";
     }
