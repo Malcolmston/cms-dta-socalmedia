@@ -17,12 +17,17 @@ if (isset($_POST['logout'])) {
 
 if (isset($_POST['change_name'])) {
     $new_name = $_POST['new_name'];
-    change_name($conn, $ID, $NAME , $new_name);
+    renameBy($conn, $ID, $NAME , $new_name);
 }
 
 ?>
 
 <!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+</head>
+<body>
 <h1>Dashboard</h1>
 <?php
 if (!isset($_SESSION['user_id']) || !$_SESSION['logged_in'] ) {
@@ -43,3 +48,5 @@ if (!isset($_SESSION['user_id']) || !$_SESSION['logged_in'] ) {
     <input type="submit" name="change_name" value="Change Password">
 </form>
 
+</body>
+</html>
