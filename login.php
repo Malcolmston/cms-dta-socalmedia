@@ -12,6 +12,7 @@ $ERROR = '';
 
 if (empty($USERNAME) || empty($PASSWORD)) {
     $ERROR = "Username and password are required.";
+    header("Location: login.php?error=missing_fields");
     exit;
 }
 
