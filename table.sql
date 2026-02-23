@@ -1,6 +1,8 @@
-create DATABASE socal_media;
+DROP DATABASE IF EXISTS social_media;
 
-use socal_media;
+CREATE DATABASE social_media;
+
+use social_media;
 
 CREATE TABLE IF NOT EXISTS user (
     id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
