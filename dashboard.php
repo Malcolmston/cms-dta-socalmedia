@@ -2,19 +2,22 @@
 session_start();
 require_once __DIR__ . '/connect.php';
 
+$conn = connect();
+
 if (isset($_POST['logout'])) {
     session_destroy();
     header("Location: index.php");
     exit;
 }
 
-$conn = connect();
-
 $user = get_user($conn, $_SESSION['user_id']);
 $NAME = $user['name'];
 $USERNAME = $user['username'];
 $ID = $user['id'];
 
+?>
+
+<!DOCTYPE html>
 <h1>Dashboard</h1>
 <?php
 if (!isset($_SESSION['user_id']) || !$_SESSION['logged_in'] ) {
