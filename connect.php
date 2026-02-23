@@ -119,6 +119,30 @@ function change_username($conn, $id, $username, $newUsername)
 }
 
 /**
+ * Changes a user's password in the database.
+ *
+ * @param $conn mysqli The database connection object.
+ * @param $id int The user ID to change the password for.
+ * @param $username string The user's username.
+ * @param $password string The new password.
+ * @return bool True if the password change was successful, false otherwise.
+ */
+function change_password($conn, $id, $username, $password)
+{
+    try {
+        if (!has_user($conn, $username)) return false;
+
+        $sql = "UPDATE user SET password = ? WHERE id = ? AND username = ?";
+        $stmt = $conn->prepare($sql);
+        $stmt->bind_param("ssi", $password, $id, $username);
+        $stmt->execute();
+        return true;
+    } catch (Exception $e) {
+        return false;
+    }
+}
+
+/**
  * Adds a user to the database.
  * @param $conn mysqli The database connection object.
  * @param $name string The user's name.
