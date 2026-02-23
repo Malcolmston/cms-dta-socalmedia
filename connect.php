@@ -56,6 +56,18 @@ function get_user($conn, $id)
 }
 
 /**
+ * Checks if a user exists in the database.
+ *
+ * @param $conn mysqli The database connection object.
+ * @param $id int The user ID to check.
+ * @return bool True if the user exists, false otherwise.
+ */
+function has_user($conn, $id)
+{
+    if(get_user($conn, $id) != null) return true;
+}
+
+/**
  * Removes a user from the database.
  *
  * @param $conn mysqli The database connection object.
