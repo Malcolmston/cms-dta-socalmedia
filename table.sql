@@ -8,13 +8,8 @@ CREATE TABLE IF NOT EXISTS user (
     id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     bday DATE NOT NULL,
-    age INT DEFAULT 0,
-    age_type INT AS (
-        CASE age
-            WHEN age <= 10 THEN 0
-            WHEN age < 18 THEN 1
-            WHEN age >= 18 THEN 2
-            END),
+    age      INT DEFAULT 0,
+    age_type INT DEFAULT 0,
     role ENUM('admin', 'user') NOT NULL DEFAULT 'user',
     username VARCHAR(255) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL,
@@ -32,11 +27,17 @@ INSERT INTO user (name, username, password) VALUES ('carol', 'carol', 'cherry');
 
 CREATE TRIGGER before_user_insert
     BEFORE INSERT ON user FOR EACH ROW
-    SET NEW.age = TIMESTAMPDIFF(YEAR, NEW.bday, CURDATE());
+BEGIN
+    SET NEW.age      = TIMESTAMPDIFF(YEAR, NEW.bday, CURDATE());
+    SET NEW.age_type = CASE WHEN NEW.age <= 10 THEN 0 WHEN NEW.age < 18 THEN 1 ELSE 2 END;
+END;
 
 CREATE TRIGGER before_user_update
     BEFORE UPDATE ON user FOR EACH ROW
-    SET NEW.age = TIMESTAMPDIFF(YEAR, NEW.bday, CURDATE());
+BEGIN
+    SET NEW.age      = TIMESTAMPDIFF(YEAR, NEW.bday, CURDATE());
+    SET NEW.age_type = CASE WHEN NEW.age <= 10 THEN 0 WHEN NEW.age < 18 THEN 1 ELSE 2 END;
+END;
 
 INSERT INTO user (name, username, password, bday) VALUES ('abe', 'admin', 'apple', '1990-04-12');
 INSERT INTO user (name, username, password, bday) VALUES ('bob', 'bob', 'banana', '2000-08-23');
