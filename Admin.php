@@ -1,6 +1,7 @@
 <?php
 
 require_once __DIR__ . '/Account.php';
+require_once __DIR__ . '/Basic.php';
 
 class Admin extends Account
 {
@@ -56,5 +57,22 @@ class Admin extends Account
         } catch (Exception $e) {
             return false;
         }
+    }
+
+    public function getAll(): array
+    {
+        $sql    = "SELECT * FROM user";
+        $result = $this->conn->query($sql);
+        $users  = [];
+        while ($row = $result->fetch_assoc()) {
+            $parts = explode(' ', $row['name'], 2);
+            $firstname = $parts[0];
+            $lastname  = $parts[1] ?? '';
+            $role = Role::from($row['role']);
+            $users[] = $role === Role::ADMIN
+                ? new Admin($firstname, $lastname, $row['username'], $row['password'])
+                : new Basic($firstname, $lastname, $row['username'], $row['password']);
+        }
+        return $users;
     }
 }
