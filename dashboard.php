@@ -22,7 +22,7 @@ if (isset($_POST['logout'])) {
 }
 
 if (isset($_POST['change_name'])) {
-    $account->renameBy($_POST['new_name']);
+    $account->renameBy($_POST['new_firstname'], $_POST['new_lastname']);
     header("Location: dashboard.php");
     exit;
 }
@@ -64,10 +64,14 @@ if (isset($_POST['delete_account'])) {
 </form>
 
 <form method="POST" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
-    <label>Current name</label>
-    <input type="text" value="<?php echo $NAME; ?>" readonly disabled>
-    <label>New name</label>
-    <input type="text" name="new_name" required>
+    <label>First name</label>
+    <input type="text" value="<?php echo $account->getFirstname(); ?>" readonly disabled>
+    <label>Last name</label>
+    <input type="text" value="<?php echo $account->getLastname(); ?>" readonly disabled>
+    <label>New first name</label>
+    <input type="text" name="new_firstname" required>
+    <label>New last name</label>
+    <input type="text" name="new_lastname" required>
     <input type="submit" name="change_name" value="Change Name">
 </form>
 
