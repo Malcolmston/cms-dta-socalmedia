@@ -72,6 +72,18 @@ abstract class Account
         return $this->deleted_at !== null;
     }
 
+    public function load(int $id): static
+    {
+        $this->id = $id;
+        return $this->getUser();
+    }
+
+    public function getId(): int       { return $this->id; }
+    public function getFirstname(): string { return $this->firstname; }
+    public function getLastname(): string  { return $this->lastname; }
+    public function getUsername(): string  { return $this->username; }
+    public function getRole(): Role        { return $this->role; }
+
     /**
      * Checks if a user is associated with the current context.
      *
