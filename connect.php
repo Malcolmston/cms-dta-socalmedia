@@ -11,7 +11,8 @@ enum Role: string
  *
  * @return mysqli The database connection object.
  */
-function connect() {
+function connect(): mysqli
+{
     $conn = new mysqli("127.0.0.1", "app", "app", "social_media", 3307);
 
     if ($conn->connect_error) {
@@ -28,7 +29,7 @@ function connect() {
  * @param $username string The username to search for.
  * @return int|null The user ID if found, null otherwise.
  */
-function get_user_id($conn, $username)
+function get_user_id($conn, $username): ?int
 {
  $sql = "SELECT id FROM user WHERE username = ?";
 
@@ -51,7 +52,7 @@ function get_user_id($conn, $username)
  * @param $id int The user ID to search for.
  * @return array|null The user data if found, null otherwise.
  */
-function get_user($conn, $id)
+function get_user($conn, $id): ?array
 {
     $sql = "SELECT * FROM user WHERE id = ?";
     $stmt = $conn->prepare($sql);
@@ -72,7 +73,7 @@ function get_user($conn, $id)
  * @param $id int The user ID to check.
  * @return bool True if the user exists, false otherwise.
  */
-function has_user($conn, $username)
+function has_user($conn, $username): bool
 {
     return get_user_id($conn, $username) !== null;
 }
@@ -86,7 +87,7 @@ function has_user($conn, $username)
  * @param $newName string The new user name.
  * @return bool True if the rename was successful, false otherwise.
  */
-function renameBy($conn, $id, $name, $newName)
+function renameBy($conn, $id, $name, $newName): bool
 {
     try {
     if ( get_user($conn, $id) == null ) return false;
@@ -112,7 +113,7 @@ function renameBy($conn, $id, $name, $newName)
  * @param $newUsername string The new username.
  * @return bool True if the username change was successful, false otherwise.
  */
-function change_username($conn, $id, $username, $newUsername)
+function change_username($conn, $id, $username, $newUsername): bool
 {
     try {
     if( $username == $newUsername) return false;
@@ -137,7 +138,7 @@ function change_username($conn, $id, $username, $newUsername)
  * @param $password string The new password.
  * @return bool True if the password change was successful, false otherwise.
  */
-function change_password($conn, $id, $username, $password)
+function change_password($conn, $id, $username, $password): bool
 {
     try {
         if (!has_user($conn, $username)) return false;
@@ -160,7 +161,7 @@ function change_password($conn, $id, $username, $password)
  * @param $password string The user's password.
  * @return bool True if the user was added, false otherwise.
  */
-function add_user($conn, $name, $username, $password, Role $role = Role::USER)
+function add_user($conn, $name, $username, $password, Role $role = Role::USER): bool
 {
     try {
         if (has_user($conn, $username)) return false;
@@ -183,7 +184,7 @@ function add_user($conn, $name, $username, $password, Role $role = Role::USER)
  * @param $password string The user's password.
  * @return bool True if the credentials are valid, false otherwise.
  */
-function login($conn, $username, $password)
+function login($conn, $username, $password): bool
 {
     try {
         $id = get_user_id($conn, $username);
@@ -202,7 +203,7 @@ function login($conn, $username, $password)
  * @param $id int The user ID to remove.
  * @return bool True if the user was removed, false otherwise.
  */
-function remove_user($conn, $id)
+function remove_user($conn, $id): bool
 {
     try {
         $sql = "DELETE FROM user WHERE id = ?";
@@ -221,7 +222,7 @@ function remove_user($conn, $id)
  * @param $conn mysqli The database connection object.
  * @return void
  */
-function disconnect($conn)
+function disconnect($conn): void
 {
  $conn->close();
 }
