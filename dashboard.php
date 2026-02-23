@@ -31,6 +31,13 @@ if (isset($_POST['change_username'])) {
     exit;
 }
 
+if ( isset($_POST['change_password']) ) {
+    $new_password = $_POST['new_password'];
+    session_destroy();
+    change_password($conn, $ID, $USERNAME, $new_password);
+    header("Location: index.php");
+}
+
 if (isset($_POST['delete_account'])) {
     remove_user($conn, $ID);
     session_destroy();
@@ -72,6 +79,14 @@ if (!isset($_SESSION['user_id']) || !$_SESSION['logged_in'] ) {
     <label for="username">New Username</label>
     <input type="text" name="new_username" required>
     <input type="submit" name="change_username" value="Change Username">
+</form>
+
+<form method="POST" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]);?>">
+    <label for="password">Current Password</label>
+    <input type="password" name="current_password" required>
+    <label for="password">New Password</label>
+    <input type="password" name="new_password" required>
+    <input type="submit" name="change_password" value="Change Password">
 </form>
 
 <form method="POST" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]);?>">
