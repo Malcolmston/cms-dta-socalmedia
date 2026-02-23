@@ -22,6 +22,9 @@ $account = new Basic('', '', $USERNAME, $PASSWORD);
 if ($account->login()) {
     $_SESSION['user']      = $USERNAME;
     $_SESSION['user_id']   = $account->getUserId();
+    $_SESSION['firstname'] = $account->getFirstname();
+    $_SESSION['lastname']  = $account->getLastname();
+    $_SESSION['role']      = $account->getRole();
     $_SESSION['logged_in'] = true;
     header("Location: dashboard.php");
 } else {
