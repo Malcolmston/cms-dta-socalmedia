@@ -4,7 +4,7 @@ session_start();
 require_once __DIR__ . '/Account.php';
 require_once __DIR__ . '/Basic.php';
 
-if (!isset($_SESSION['user_id']) || !$_SESSION['logged_in']) {
+if (!isset($_SESSION['user_id']) || !$_SESSION['logged_in'] ) {
     header('Location: index.php?error=not_logged_in');
     exit;
 }
@@ -13,6 +13,7 @@ $account = Basic::load($_SESSION['user_id']);
 
 $NAME     = $account->getFirstname() . ' ' . $account->getLastname();
 $USERNAME = $account->getUsername();
+$ROLE     = $account->getRole();
 
 if (isset($_POST['logout'])) {
     session_destroy();
@@ -50,9 +51,10 @@ if (isset($_POST['delete_account'])) {
 ?>
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <title>Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
 <body>
 <h1>Dashboard</h1>
