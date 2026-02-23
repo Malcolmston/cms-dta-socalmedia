@@ -13,6 +13,7 @@ abstract class Account
     protected Role $role;
     protected string $username;
     protected string $password;
+    protected ?string $deleted_at = null;
 
     public function __construct()
     {
@@ -60,9 +61,15 @@ abstract class Account
             $this->lastname  = $parts[1] ?? '';
             $this->username  = $row['username'];
             $this->password  = $row['password'];
-            $this->role      = Role::from($row['role']);
+            $this->role       = Role::from($row['role']);
+            $this->deleted_at = $row['deleted_at'];
         }
         return $this;
+    }
+
+    public function isDeleted(): bool
+    {
+        return $this->deleted_at !== null;
     }
 
     /**
