@@ -24,7 +24,7 @@ function connect() {
  */
 function get_user_id($conn, $username)
 {
- $sql = "SELECT id FROM user WHERE username = '?'";
+ $sql = "SELECT id FROM user WHERE username = ?";
 
  $stmt = $conn->prepare($sql);
  $stmt->bind_param("s", $username);
@@ -62,10 +62,9 @@ function get_user($conn, $id)
  * @param $id int The user ID to check.
  * @return bool True if the user exists, false otherwise.
  */
-function has_user($conn, $id)
+function has_user($conn, $username)
 {
-    if(get_user($conn, $id) != null) return true;
-    return false;
+    return get_user_id($conn, $username) !== null;
 }
 
 /**
@@ -101,8 +100,9 @@ function add_user($conn, $name, $username, $password)
 function login($conn, $username, $password)
 {
     try {
-        if (!has_user($conn, $username)) return false;
-        if (get_user($conn, $username)['password'] != $password) return false;
+        $id = get_user_id($conn, $username);
+        if ($id === null) return false;
+        if (get_user($conn, $id)['password'] != $password) return false;
         return true;
     } catch (Exception $e) {
         return false;
