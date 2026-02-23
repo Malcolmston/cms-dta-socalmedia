@@ -15,3 +15,13 @@ function connect() {
     return $conn;
 }
 
+/**
+ * Closes the database connection.
+ *
+ * @param $conn mysqli The database connection object.
+ * @return void
+ */
+function disconnect($conn)
+{
+ $conn->close();
+}
