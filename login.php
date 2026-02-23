@@ -6,7 +6,7 @@ require_once __DIR__ . '/connect.php';
 
 $conn = connect();
 
-if (isset($_SESSION['logged_in']) && $_SESSION['logged_in'] == true) {
+if (isset($_SESSION['logged_in']) && $_SESSION['logged_in']) {
     header("Location: dashboard.php");
     exit;
 }
