@@ -1,9 +1,16 @@
 <?php
+session_start();
+require_once __DIR__ . '/connect.php';
+
 if (isset($_POST['logout'])) {
     session_destroy();
     header("Location: index.php");
     exit;
 }
+
+$conn = connect();
+
+$NAME = get_user($conn, $_SESSION['user_id']);
 ?>
 
 <h1>Dashboard</h1>
@@ -16,5 +23,13 @@ if (!isset($_SESSION['user_id']) || !$_SESSION['logged_in'] ) {
 
 <form method="POST" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]);?>">
     <input type="submit" name="logout" value="Logout">
+</form>
+
+<form method="POST" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]);?>">
+    <label for="name">Current name</label>
+    <input type="text" name="current_name" required>
+    <label for="name">New name</label>
+    <input type="text" name="new_name" required>
+    <input type="submit" name="change_name" value="Change Password">
 </form>
 
