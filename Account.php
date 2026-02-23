@@ -26,10 +26,26 @@ abstract class Account
 
     abstract public function getUserId(): ?int;
 
+    /**
+     * Authenticates the user and establishes a login session.
+     *
+     * @return bool Returns true if the login is successful, false otherwise.
+     */
     abstract public function login(): bool;
 
+    /**
+     * Handles the user signup process.
+     *
+     * @return bool Returns true if the signup operation is successful, otherwise false.
+     */
     abstract public function signup(): bool;
 
+    /**
+     * Retrieves the user data from the database based on the current user's ID
+     * and updates the object's properties with the retrieved values.
+     *
+     * @return static The current instance with updated user data.
+     */
     public function getUser(): static
     {
         $sql = "SELECT * FROM user WHERE id = ?";
@@ -49,11 +65,22 @@ abstract class Account
         return $this;
     }
 
+    /**
+     * Checks if a user is associated with the current context.
+     *
+     * @return bool Returns true if a user exists, otherwise false.
+     */
     public function hasUser(): bool
     {
         return $this->getUserId() !== null;
     }
 
+    /**
+     * Updates the user's name in the database if the new name is different from the current name.
+     *
+     * @param string $newName The new name to update the user record with.
+     * @return bool Returns true if the update was successful, false otherwise.
+     */
     public function renameBy(string $newName): bool
     {
         try {
@@ -69,6 +96,12 @@ abstract class Account
         }
     }
 
+    /**
+     * Changes the username of the user if the new username is not already taken.
+     *
+     * @param string $newUsername The new username to be assigned to the user.
+     * @return bool Returns true if the username was successfully changed, false otherwise.
+     */
     public function changeUsername(string $newUsername): bool
     {
         try {
@@ -88,6 +121,12 @@ abstract class Account
         }
     }
 
+    /**
+     * Updates the user's password in the database.
+     *
+     * @param string $newPassword The new password to set for the user.
+     * @return bool Returns true if the password was successfully updated, or false on failure.
+     */
     public function changePassword(string $newPassword): bool
     {
         try {
@@ -101,6 +140,11 @@ abstract class Account
         }
     }
 
+    /**
+     * Removes the user associated with the current ID from the database.
+     *
+     * @return bool Returns true if the user is successfully removed, or false if an exception occurs.
+     */
     public function removeUser(): bool
     {
         try {
