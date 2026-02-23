@@ -4,16 +4,21 @@ require_once __DIR__ . '/connect.php';
 
 $conn = connect();
 
+$user = get_user($conn, $_SESSION['user_id']);
+$NAME = $user['name'];
+$USERNAME = $user['username'];
+$ID = $user['id'];
+
 if (isset($_POST['logout'])) {
     session_destroy();
     header("Location: index.php");
     exit;
 }
 
-$user = get_user($conn, $_SESSION['user_id']);
-$NAME = $user['name'];
-$USERNAME = $user['username'];
-$ID = $user['id'];
+if (isset($_POST['change_name'])) {
+    $new_name = $_POST['new_name'];
+    change_name($conn, $ID, $NAME , $new_name);
+}
 
 ?>
 
