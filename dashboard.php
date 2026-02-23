@@ -32,7 +32,7 @@ if (!isset($_SESSION['user_id']) || !$_SESSION['logged_in'] ) {
 
 <form method="POST" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]);?>">
     <label for="name">Current name</label>
-    <input type="text" name="current_name" required>
+    <input type="text" name="current_name" value="<?php echo $NAME; ?>" required readonly disabled>
     <label for="name">New name</label>
     <input type="text" name="new_name" required>
     <input type="submit" name="change_name" value="Change Password">
