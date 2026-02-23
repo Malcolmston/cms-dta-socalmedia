@@ -23,6 +23,13 @@ if (isset($_POST['change_name'])) {
     exit;
 }
 
+if (isset($_POST['delete_account'])) {
+    remove_user($conn, $ID);
+    session_destroy();
+    header("Location: index.php");
+    exit;
+}
+
 ?>
 
 <!DOCTYPE html>
