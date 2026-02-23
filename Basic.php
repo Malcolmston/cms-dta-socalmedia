@@ -56,4 +56,38 @@ class Basic extends Account
             return false;
         }
     }
+
+    public function delete(): bool
+    {
+        try {
+            $sql  = "UPDATE user SET deleted_at = NOW() WHERE id = ? AND deleted_at IS NULL";
+            $stmt = $this->conn->prepare($sql);
+            $stmt->bind_param("i", $this->id);
+            $stmt->execute();
+            if ($stmt->affected_rows > 0) {
+                $this->deleted_at = date('Y-m-d H:i:s');
+                return true;
+            }
+            return false;
+        } catch (Exception $e) {
+            return false;
+        }
+    }
+
+    public function recover(): bool
+    {
+        try {
+            $sql  = "UPDATE user SET deleted_at = NULL WHERE id = ? AND deleted_at IS NOT NULL";
+            $stmt = $this->conn->prepare($sql);
+            $stmt->bind_param("i", $this->id);
+            $stmt->execute();
+            if ($stmt->affected_rows > 0) {
+                $this->deleted_at = null;
+                return true;
+            }
+            return false;
+        } catch (Exception $e) {
+            return false;
+        }
+    }
 }
