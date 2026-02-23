@@ -18,6 +18,9 @@ if (isset($_POST['logout'])) {
 if (isset($_POST['change_name'])) {
     $new_name = $_POST['new_name'];
     renameBy($conn, $ID, $NAME , $new_name);
+    $NAME = $new_name;
+    header("Location: dashboard.php");
+    exit;
 }
 
 ?>
