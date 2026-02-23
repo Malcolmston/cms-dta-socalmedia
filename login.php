@@ -17,10 +17,21 @@ if (empty($USERNAME) || empty($PASSWORD)) {
 
 if (login($conn, $USERNAME, $PASSWORD)) {
     $_SESSION['user'] = $USERNAME;
-    header("Location: index.php");
+    $_SESSION['logged_in'] = true;
+    header("Location: dashboard.php");
 } else {
     $ERROR = "Invalid username or password.";
+    $_SESSION['logged_in'] = false;
+
+    header("Location: login.php?error=invalid_credentials");
     exit;
 }
 
 ?>
+
+<?php
+if (!empty($ERROR)) {
+    echo "<p style='color: red'>$ERROR</p>";
+}
+?>
+
