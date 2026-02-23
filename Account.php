@@ -72,10 +72,11 @@ abstract class Account
         return $this->deleted_at !== null;
     }
 
-    public function load(int $id): static
+    public static function load(int $id): static
     {
-        $this->id = $id;
-        return $this->getUser();
+        $instance     = new static();
+        $instance->id = $id;
+        return $instance->getUser();
     }
 
     public function getId(): int       { return $this->id; }
