@@ -30,16 +30,22 @@ if (isset($_GET['error'])) {
 ?>
 
 <form action="login.php" method="post">
-    Username: <input type="text" name="username"><br>
-    Password: <input type="password" name="password"><br>
+    <label for="username">Username:</label>
+    <input type="text" name="username" id="username"><br>
+    <label for="password">Password:</label>
+    <input type="password" name="password" id="password"><br>
     <input type="submit" value="Login">
 </form>
 
 <form action="signup.php" method="post">
-    First Name: <input type="text" name="firstname"><br>
-    Last Name: <input type="text" name="lastname"><br>
-    Username: <input type="text" name="username"><br>
-    Password: <input type="password" name="password"><br>
+    <label for="firstname">Firstname</label>
+    <input type="text" name="firstname" id="firstname"><br>
+    <label for="lastname">Lastname</label>
+    <input type="text" name="lastname" id="lastname"><br>
+    <label for="username">Username:</label>
+    <input type="text" name="username" id="username"><br>
+    <label for="password">Password:</label>
+    <input type="password" name="password" id="password"><br>
     <input type="submit" value="Signup">
 </form>
 
