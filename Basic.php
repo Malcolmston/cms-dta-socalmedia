@@ -4,7 +4,7 @@ require_once __DIR__ . '/Account.php';
 
 class Basic extends Account
 {
-    public function __construct(string $firstname, string $lastname, string $username, string $password)
+    public function __construct(string $firstname = '', string $lastname = '', string $username = '', string $password = '')
     {
         $this->firstname = $firstname;
         $this->lastname  = $lastname;
