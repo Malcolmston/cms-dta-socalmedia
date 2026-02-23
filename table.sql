@@ -29,4 +29,9 @@ INSERT INTO user (name, username, password) VALUES ('abe', 'admin', 'apple');
 INSERT INTO user (name, username, password) VALUES ('bob', 'bob', 'banana');
 INSERT INTO user (name, username, password) VALUES ('carol', 'carol', 'cherry');
 
-INSERT INTO user (name, role, username, password) VALUES ('dave', 'admin', 'dave', 'date');
+
+INSERT INTO user (name, username, password, bday) VALUES ('abe', 'admin', 'apple', '1990-04-12');
+INSERT INTO user (name, username, password, bday) VALUES ('bob', 'bob', 'banana', '2000-08-23');
+INSERT INTO user (name, username, password, bday) VALUES ('carol', 'carol', 'cherry', '2010-11-05');
+
+INSERT INTO user (name, role, username, password, bday) VALUES ('dave', 'admin', 'dave', 'date', '1985-01-30');
