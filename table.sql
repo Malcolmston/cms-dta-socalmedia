@@ -9,6 +9,8 @@ CREATE TABLE IF NOT EXISTS user (
     name VARCHAR(255) NOT NULL,
     bday DATE DEFAULT NOT NULL,
     age INT AS (TIMESTAMPDIFF(YEAR, bday, CURDATE())),
+    bday DATE NOT NULL,
+    age INT DEFAULT 0,
     age_type INT AS (
         CASE age
             WHEN age <= 10 THEN 0
