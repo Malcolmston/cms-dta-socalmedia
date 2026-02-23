@@ -59,9 +59,8 @@ abstract class Account
         $result = $stmt->get_result();
         $row = $result->fetch_assoc();
         if ($row) {
-            $parts = explode(' ', $row['name'], 2);
-            $this->firstname = $parts[0];
-            $this->lastname  = $parts[1] ?? '';
+            $this->firstname = $row['firstname'];
+            $this->lastname  = $row['lastname'];
             $this->username  = $row['username'];
             $this->password  = $row['password'];
             $this->bday       = $row['bday'];
@@ -110,14 +109,13 @@ abstract class Account
      * @param string $newName The new name to update the user record with.
      * @return bool Returns true if the update was successful, false otherwise.
      */
-    public function renameBy(string $newName): bool
+    public function renameBy(string $newFirstname, string $newLastname): bool
     {
         try {
-            $currentName = $this->firstname . ' ' . $this->lastname;
-            if ($currentName === $newName) return false;
-            $sql = "UPDATE user SET name = ? WHERE id = ? AND name = ?";
+            if ($this->firstname === $newFirstname && $this->lastname === $newLastname) return false;
+            $sql  = "UPDATE user SET firstname = ?, lastname = ? WHERE id = ?";
             $stmt = $this->conn->prepare($sql);
-            $stmt->bind_param("sis", $newName, $this->id, $currentName);
+            $stmt->bind_param("ssi", $newFirstname, $newLastname, $this->id);
             $stmt->execute();
             return true;
         } catch (Exception $e) {
