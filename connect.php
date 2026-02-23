@@ -56,6 +56,26 @@ function get_user($conn, $id)
 }
 
 /**
+ * Removes a user from the database.
+ *
+ * @param $conn mysqli The database connection object.
+ * @param $id int The user ID to remove.
+ * @return bool True if the user was removed, false otherwise.
+ */
+function remove_user($conn, $id)
+{
+    try {
+        $sql = "DELETE FROM user WHERE id = ?";
+        $stmt = $conn->prepare($sql);
+        $stmt->bind_param("i", $id);
+        $stmt->execute();
+        return true;
+    } catch (Exception $e) {
+        return false;
+    }
+}
+
+/**
  * Closes the database connection.
  *
  * @param $conn mysqli The database connection object.
