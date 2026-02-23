@@ -7,7 +7,8 @@ use social_media;
 CREATE TABLE IF NOT EXISTS user (
     id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
-    age INT DEFAULT 0,
+    bday DATE DEFAULT NOT NULL,
+    age INT AS (TIMESTAMPDIFF(YEAR, bday, CURDATE())),
     age_type INT AS (
         CASE age
             WHEN age <= 10 THEN 0
