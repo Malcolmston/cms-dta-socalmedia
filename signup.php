@@ -24,7 +24,7 @@ if (has_user($conn, $USERNAME)) {
 }
 
 if (add_user($conn, $NAME, $USERNAME, $PASSWORD)) {
-    header("Location: login.php?message=user_created");
+    header("Location: index.php?signup=success");
     exit;
 } else {
     $ERROR = "Unable to add user.";
