@@ -4,12 +4,13 @@ require_once __DIR__ . '/Account.php';
 
 class Basic extends Account
 {
-    public function __construct(string $firstname = '', string $lastname = '', string $username = '', string $password = '')
+    public function __construct(string $firstname = '', string $lastname = '', string $username = '', string $password = '', ?string $bday = null)
     {
         $this->firstname = $firstname;
         $this->lastname  = $lastname;
         $this->username  = $username;
         $this->password  = $password;
+        $this->bday      = $bday;
         $this->role      = Role::USER;
         parent::__construct();
     }
@@ -47,9 +48,9 @@ class Basic extends Account
             if ($this->hasUser()) return false;
             $name      = $this->firstname . ' ' . $this->lastname;
             $roleValue = Role::USER->value;
-            $sql       = "INSERT INTO user (name, username, password, role) VALUES (?, ?, ?, ?)";
+            $sql       = "INSERT INTO user (name, username, password, role, bday) VALUES (?, ?, ?, ?, ?)";
             $stmt      = $this->conn->prepare($sql);
-            $stmt->bind_param("ssss", $name, $this->username, $this->password, $roleValue);
+            $stmt->bind_param("sssss", $name, $this->username, $this->password, $roleValue, $this->bday);
             $stmt->execute();
             return true;
         } catch (Exception $e) {
