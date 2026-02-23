@@ -6,7 +6,7 @@ require_once __DIR__ . '/connect.php';
 
 $conn = connect();
 
-$NAME = $_POST['name'];
+$NAME = $_POST['firstname'] . ' ' . $_POST['lastname'];
 $USERNAME = $_POST['username'];
 $PASSWORD = $_POST['password'];
 $ERROR = '';
