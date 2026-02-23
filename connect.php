@@ -16,6 +16,29 @@ function connect() {
 }
 
 /**
+ * Gets the user ID from the database.
+ *
+ * @param $conn mysqli The database connection object.
+ * @param $username string The username to search for.
+ * @return int|null The user ID if found, null otherwise.
+ */
+function get_user_id($conn, $username)
+{
+ $sql = "SELECT id FROM user WHERE username = '?'";
+
+ $stmt = $conn->prepare($sql);
+ $stmt->bind_param("s", $username);
+ $stmt->execute();
+ $result = $stmt->get_result();
+
+ if ($result->num_rows > 0) {
+     return $result->fetch_assoc()['id'];
+ } else {
+     return null;
+ }
+}
+
+/**
  * Closes the database connection.
  *
  * @param $conn mysqli The database connection object.
