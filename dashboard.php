@@ -10,8 +10,10 @@ if (isset($_POST['logout'])) {
 
 $conn = connect();
 
-$NAME = get_user($conn, $_SESSION['user_id']);
-?>
+$user = get_user($conn, $_SESSION['user_id']);
+$NAME = $user['name'];
+$USERNAME = $user['username'];
+$ID = $user['id'];
 
 <h1>Dashboard</h1>
 <?php
