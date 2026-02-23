@@ -8,13 +8,14 @@ $FIRSTNAME = $_POST['firstname'];
 $LASTNAME  = $_POST['lastname'];
 $USERNAME  = $_POST['username'];
 $PASSWORD  = $_POST['password'];
+$BDAY      = $_POST['bday'] ?? null;
 
 if (empty($FIRSTNAME) || empty($LASTNAME) || empty($USERNAME) || empty($PASSWORD)) {
     header("Location: signup.php?error=missing_fields");
     exit;
 }
 
-$account = new Basic($FIRSTNAME, $LASTNAME, $USERNAME, $PASSWORD);
+$account = new Basic($FIRSTNAME, $LASTNAME, $USERNAME, $PASSWORD, $BDAY);
 
 if ($account->signup()) {
     header("Location: index.php?signup=success");
