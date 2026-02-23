@@ -1,5 +1,11 @@
 <?php
 
+enum Role: string
+{
+    case ADMIN = 'admin';
+    case USER  = 'user';
+}
+
 /**
  * Establishes a connection to the MySQL database.
  *
@@ -52,7 +58,11 @@ function get_user($conn, $id)
     $stmt->bind_param("i", $id);
     $stmt->execute();
     $result = $stmt->get_result();
-    return $result->fetch_assoc();
+    $row = $result->fetch_assoc();
+    if ($row && isset($row['role'])) {
+        $row['role'] = Role::from($row['role']);
+    }
+    return $row;
 }
 
 /**
@@ -150,13 +160,14 @@ function change_password($conn, $id, $username, $password)
  * @param $password string The user's password.
  * @return bool True if the user was added, false otherwise.
  */
-function add_user($conn, $name, $username, $password)
+function add_user($conn, $name, $username, $password, Role $role = Role::USER)
 {
     try {
         if (has_user($conn, $username)) return false;
-        $sql = "INSERT INTO user (name, username, password) VALUES (?, ?, ?)";
+        $sql = "INSERT INTO user (name, username, password, role) VALUES (?, ?, ?, ?)";
         $stmt = $conn->prepare($sql);
-        $stmt->bind_param("sss", $name, $username, $password);
+        $roleValue = $role->value;
+        $stmt->bind_param("ssss", $name, $username, $password, $roleValue);
         $stmt->execute();
         return true;
     } catch (Exception $e) {
