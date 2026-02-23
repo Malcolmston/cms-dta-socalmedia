@@ -28,11 +28,3 @@ if (login($conn, $USERNAME, $PASSWORD)) {
     exit;
 }
 
-?>
-
-<?php
-if (!empty($ERROR)) {
-    echo "<p style='color: red'>$ERROR</p>";
-}
-?>
-
