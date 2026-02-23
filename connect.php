@@ -65,6 +65,7 @@ function get_user($conn, $id)
 function has_user($conn, $id)
 {
     if(get_user($conn, $id) != null) return true;
+    return false;
 }
 
 /**
