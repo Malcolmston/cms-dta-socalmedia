@@ -47,11 +47,10 @@ class Admin extends Account
     {
         try {
             if ($this->hasUser()) return false;
-            $name      = $this->firstname . ' ' . $this->lastname;
             $roleValue = Role::ADMIN->value;
-            $sql       = "INSERT INTO user (name, username, password, role) VALUES (?, ?, ?, ?)";
+            $sql       = "INSERT INTO user (firstname, lastname, username, password, role, bday) VALUES (?, ?, ?, ?, ?, ?)";
             $stmt      = $this->conn->prepare($sql);
-            $stmt->bind_param("ssss", $name, $this->username, $this->password, $roleValue);
+            $stmt->bind_param("ssssss", $this->firstname, $this->lastname, $this->username, $this->password, $roleValue, $this->bday);
             $stmt->execute();
             return true;
         } catch (Exception $e) {
