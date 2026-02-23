@@ -48,7 +48,11 @@ if (!isset($_SESSION['user_id']) || !$_SESSION['logged_in'] ) {
     <input type="text" name="current_name" value="<?php echo $NAME; ?>" required readonly disabled>
     <label for="name">New name</label>
     <input type="text" name="new_name" required>
-    <input type="submit" name="change_name" value="Change Password">
+    <input type="submit" name="change_name" value="Change Name">
+</form>
+
+<form method="POST" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]);?>">
+    <input type="submit" name="delete_account" value="Delete Account">
 </form>
 
 </body>
