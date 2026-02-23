@@ -7,6 +7,13 @@ use social_media;
 CREATE TABLE IF NOT EXISTS user (
     id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
+    age INT DEFAULT 0,
+    age_type INT AS (
+        CASE age
+            WHEN age <= 10 THEN 0
+            WHEN age < 18 THEN 1
+            WHEN age >= 18 THEN 2
+            END),
     role ENUM('admin', 'user') NOT NULL DEFAULT 'user',
     username VARCHAR(255) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL,
