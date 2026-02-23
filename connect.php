@@ -39,6 +39,23 @@ function get_user_id($conn, $username)
 }
 
 /**
+ * Gets the user data from the database.
+ *
+ * @param $conn mysqli The database connection object.
+ * @param $id int The user ID to search for.
+ * @return array|null The user data if found, null otherwise.
+ */
+function get_user($conn, $id)
+{
+    $sql = "SELECT * FROM user WHERE id = ?";
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param("i", $id);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    return $result->fetch_assoc();
+}
+
+/**
  * Closes the database connection.
  *
  * @param $conn mysqli The database connection object.
