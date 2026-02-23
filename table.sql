@@ -7,6 +7,7 @@ use social_media;
 CREATE TABLE IF NOT EXISTS user (
     id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
+    role ENUM('admin', 'user') NOT NULL DEFAULT 'user',
     username VARCHAR(255) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL
 );
@@ -14,3 +15,5 @@ CREATE TABLE IF NOT EXISTS user (
 INSERT INTO user (name, username, password) VALUES ('abe', 'admin', 'apple');
 INSERT INTO user (name, username, password) VALUES ('bob', 'bob', 'banana');
 INSERT INTO user (name, username, password) VALUES ('carol', 'carol', 'cherry');
+
+INSERT INTO user (name, role, username, password) VALUES ('dave', 'admin', 'dave', 'date');
