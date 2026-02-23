@@ -2,7 +2,7 @@
 
 trait Database
 {
-    private mysqli $conn;
+    protected mysqli $conn;
     public function connect(): void
     {
         $this->conn = new mysqli("127.0.0.1", "app", "app", "social_media", 3307);
