@@ -65,14 +65,8 @@ abstract class Account
             $this->username  = $row['username'];
             $this->password  = $row['password'];
             $this->bday       = $row['bday'];
-            $this->age        = $row['bday']
-                ? (int) date_diff(date_create($row['bday']), date_create('today'))->y
-                : 0;
-            $this->age_type   = match(true) {
-                $this->age <= 10 => 0,
-                $this->age < 18  => 1,
-                default          => 2,
-            };
+            $this->age        = $row['age'];
+            $this->age_type   = $row['age_type'];
             $this->role       = Role::from($row['role']);
             $this->deleted_at = $row['deleted_at'];
         }
