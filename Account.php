@@ -10,6 +10,9 @@ abstract class Account
     protected int $id;
     protected string $firstname;
     protected string $lastname;
+    protected ?string $bday    = null;
+    protected int $age         = 0;
+    protected int $age_type    = 0;
     protected Role $role;
     protected string $username;
     protected string $password;
@@ -61,6 +64,15 @@ abstract class Account
             $this->lastname  = $parts[1] ?? '';
             $this->username  = $row['username'];
             $this->password  = $row['password'];
+            $this->bday       = $row['bday'];
+            $this->age        = $row['bday']
+                ? (int) date_diff(date_create($row['bday']), date_create('today'))->y
+                : 0;
+            $this->age_type   = match(true) {
+                $this->age <= 10 => 0,
+                $this->age < 18  => 1,
+                default          => 2,
+            };
             $this->role       = Role::from($row['role']);
             $this->deleted_at = $row['deleted_at'];
         }
@@ -79,11 +91,14 @@ abstract class Account
         return $instance->getUser();
     }
 
-    public function getId(): int       { return $this->id; }
-    public function getFirstname(): string { return $this->firstname; }
-    public function getLastname(): string  { return $this->lastname; }
-    public function getUsername(): string  { return $this->username; }
-    public function getRole(): Role        { return $this->role; }
+    public function getId(): int            { return $this->id; }
+    public function getFirstname(): string  { return $this->firstname; }
+    public function getLastname(): string   { return $this->lastname; }
+    public function getBday(): ?string      { return $this->bday; }
+    public function getAge(): int           { return $this->age; }
+    public function getAgeType(): int       { return $this->age_type; }
+    public function getUsername(): string   { return $this->username; }
+    public function getRole(): Role         { return $this->role; }
 
     /**
      * Checks if a user is associated with the current context.
