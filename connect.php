@@ -92,6 +92,32 @@ function renameBy($conn, $id, $name, $newName)
         return false;
     }
 }
+
+/**
+ * Changes a user's username in the database.
+ *
+ * @param $conn mysqli The database connection object.
+ * @param $id int The user ID to change the username for.
+ * @param $username string The current username.
+ * @param $newUsername string The new username.
+ * @return bool True if the username change was successful, false otherwise.
+ */
+function change_username($conn, $id, $username, $newUsername)
+{
+    try {
+    if( $username == $newUsername) return false;
+    if( has_user($conn, $newUsername)  || !has_user($conn, $username) ) return false;
+
+    $sql = "UPDATE user SET username = ? WHERE id = ? AND username = ?";
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param("ssi", $newUsername, $id, $username);
+    $stmt->execute();
+    return true;
+    } catch(Exception $e) {
+        return false;
+    }
+}
+
 /**
  * Adds a user to the database.
  * @param $conn mysqli The database connection object.
