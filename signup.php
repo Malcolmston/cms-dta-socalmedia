@@ -2,31 +2,23 @@
 
 session_start();
 
-require_once __DIR__ . '/connect.php';
+require_once __DIR__ . '/Basic.php';
 
-$conn = connect();
+$FIRSTNAME = $_POST['firstname'];
+$LASTNAME  = $_POST['lastname'];
+$USERNAME  = $_POST['username'];
+$PASSWORD  = $_POST['password'];
 
-$NAME = $_POST['firstname'] . ' ' . $_POST['lastname'];
-$USERNAME = $_POST['username'];
-$PASSWORD = $_POST['password'];
-$ERROR = '';
-
-if (empty($USERNAME) || empty($PASSWORD) || empty($NAME)) {
-    $ERROR = "Username, password, and name are required.";
+if (empty($FIRSTNAME) || empty($LASTNAME) || empty($USERNAME) || empty($PASSWORD)) {
     header("Location: signup.php?error=missing_fields");
     exit;
 }
 
-if (has_user($conn, $USERNAME)) {
-    $ERROR = "Username already taken.";
-    header("Location: signup.php?error=username_taken");
-    exit;
-}
+$account = new Basic($FIRSTNAME, $LASTNAME, $USERNAME, $PASSWORD);
 
-if (add_user($conn, $NAME, $USERNAME, $PASSWORD)) {
+if ($account->signup()) {
     header("Location: index.php?signup=success");
     exit;
 } else {
-    $ERROR = "Unable to add user.";
-    header("Location: signup.php?error=unknown");
+    header("Location: signup.php?error=username_taken");
 }
