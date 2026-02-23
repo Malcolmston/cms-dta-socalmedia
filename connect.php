@@ -91,6 +91,25 @@ function add_user($conn, $name, $username, $password)
 }
 
 /**
+ * Checks if a user's credentials are valid.
+ *
+ * @param $conn mysqli The database connection object.
+ * @param $username string The user's username.
+ * @param $password string The user's password.
+ * @return bool True if the credentials are valid, false otherwise.
+ */
+function login($conn, $username, $password)
+{
+    try {
+        if (!has_user($conn, $username)) return false;
+        if (get_user($conn, $username)['password'] != $password) return false;
+        return true;
+    } catch (Exception $e) {
+        return false;
+    }
+}
+
+/**
  * Removes a user from the database.
  *
  * @param $conn mysqli The database connection object.
