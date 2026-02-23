@@ -68,6 +68,31 @@ function has_user($conn, $username)
 }
 
 /**
+ * Renames a user in the database.
+ *
+ * @param $conn mysqli The database connection object.
+ * @param $id int The user ID to rename.
+ * @param $name string The current user name.
+ * @param $newName string The new user name.
+ * @return bool True if the rename was successful, false otherwise.
+ */
+function renameBy($conn, $id, $name, $newName)
+{
+    try {
+    if ( get_user($conn, $id) == null ) return false;
+
+    if( $name == $newName) return false;
+
+    $sql = "UPDATE user SET name = ? WHERE id = ? AND name = ?";
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param("ssi", $newName, $id, $name);
+    $stmt->execute();
+    return true;
+    } catch(Exception $e) {
+        return false;
+    }
+}
+/**
  * Adds a user to the database.
  * @param $conn mysqli The database connection object.
  * @param $name string The user's name.
