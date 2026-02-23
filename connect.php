@@ -69,6 +69,28 @@ function has_user($conn, $id)
 }
 
 /**
+ * Adds a user to the database.
+ * @param $conn mysqli The database connection object.
+ * @param $name string The user's name.
+ * @param $username string The user's username.
+ * @param $password string The user's password.
+ * @return bool True if the user was added, false otherwise.
+ */
+function add_user($conn, $name, $username, $password)
+{
+    try {
+        if (has_user($conn, $username)) return false;
+        $sql = "INSERT INTO user (name, username, password) VALUES (?, ?, ?)";
+        $stmt = $conn->prepare($sql);
+        $stmt->bind_param("sss", $name, $username, $password);
+        $stmt->execute();
+        return true;
+    } catch (Exception $e) {
+        return false;
+    }
+}
+
+/**
  * Removes a user from the database.
  *
  * @param $conn mysqli The database connection object.
