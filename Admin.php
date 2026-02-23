@@ -59,6 +59,19 @@ class Admin extends Account
         }
     }
 
+    public function delete(int $id): bool
+    {
+        try {
+            $sql  = "DELETE FROM user WHERE id = ?";
+            $stmt = $this->conn->prepare($sql);
+            $stmt->bind_param("i", $id);
+            $stmt->execute();
+            return $stmt->affected_rows > 0;
+        } catch (Exception $e) {
+            return false;
+        }
+    }
+
     public function getAll(): array
     {
         $sql    = "SELECT * FROM user";
