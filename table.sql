@@ -19,6 +19,16 @@ CREATE TABLE IF NOT EXISTS user (
     deleted_at TIMESTAMP DEFAULT NULL
 );
 
+CREATE TABLE userDetail (
+    id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    bio VARCHAR(2000) NOT NULL,
+    location POINT srid 4326 NOT NULL,
+    image BLOB NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES user(id)
+);
 
 
 INSERT INTO user (name, username, password) VALUES ('abe', 'admin', 'apple');
