@@ -17,9 +17,20 @@ if (empty($FIRSTNAME) || empty($LASTNAME) || empty($USERNAME) || empty($PASSWORD
 
 $account = new Basic($FIRSTNAME, $LASTNAME, $USERNAME, $PASSWORD, $BDAY);
 
+if ($account->hasUser()) {
+    $existingId   = $account->getUserId();
+    $existingUser = Basic::load($existingId);
+    if ($existingUser->isDeleted()) {
+        header("Location: signup.php?error=account_deleted");
+    } else {
+        header("Location: signup.php?error=username_taken");
+    }
+    exit;
+}
+
 if ($account->signup()) {
     header("Location: index.php?signup=success");
     exit;
 } else {
-    header("Location: signup.php?error=username_taken");
+    header("Location: signup.php?error=signup_failed");
 }
