@@ -28,16 +28,18 @@ class Admin extends Account
         return null;
     }
 
-    public function login(): bool
+    public function login(string $username, string $password): bool
     {
         try {
             $id = $this->getUserId();
             if ($id === null) return false;
             $this->id = $id;
-            $entered  = $this->password;
             $this->getUser();
-            // Admin must also match role in DB
-            return $this->password === $entered && $this->role === Role::ADMIN;
+
+            if ($this->role !== Role::ADMIN) return false;
+            if ($this->username !== $username) return false;
+
+            return Account::verifyPassword($password, $this->password);
         } catch (Exception $e) {
             return false;
         }
