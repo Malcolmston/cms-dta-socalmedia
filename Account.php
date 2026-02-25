@@ -56,9 +56,11 @@ abstract class Account
     /**
      * Authenticates the user and establishes a login session.
      *
+     * @param string $username The username of the user attempting to log in.
+     * @param string $password The password provided by the user for authentication.
      * @return bool Returns true if the login is successful, false otherwise.
      */
-    abstract public function login(): bool;
+    abstract public function login(string $username, string $password): bool;
 
     /**
      * Handles the user signup process.
