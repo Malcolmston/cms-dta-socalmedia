@@ -18,6 +18,29 @@ abstract class Account
     protected string $password;
     protected ?string $deleted_at = null;
 
+    /**
+     * Encrypts the given password using a secure hashing algorithm.
+     *
+     * @param string $password The plain text password to be encrypted.
+     * @return string Returns the hashed password.
+     */
+    public static function encryptPassword (string $password): string
+    {
+        return password_hash($password, PASSWORD_BCRYPT, ['cost' => 12]);
+    }
+
+    /**
+     * Verifies whether the provided password matches the given hash.
+     *
+     * @param string $password The plain text password to verify.
+     * @param string $hash The hashed password to compare against.
+     * @return bool Returns true if the password matches the hash, otherwise false.
+     */
+    public static function verifyPassword (string $password, string $hash): bool
+    {
+        return password_verify($password, $hash);
+    }
+
     public function __construct()
     {
         $this->connect();
