@@ -28,15 +28,18 @@ class Basic extends Account
         return null;
     }
 
-    public function login(): bool
+    public function login(string $username, string $password): bool
     {
         try {
             $id = $this->getUserId();
             if ($id === null) return false;
             $this->id = $id;
-            $entered  = $this->password;
-            $this->getUser();
-            return $this->password === $entered;
+            $user = $this->getUser();
+
+            if ($user->role !== Role::USER) return false;
+            if ($user->username !== $username) return false;
+
+            return Account::verifyPassword($password, $this->password);
         } catch (Exception $e) {
             return false;
         }
