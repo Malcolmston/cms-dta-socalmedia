@@ -19,7 +19,19 @@ if (empty($USERNAME) || empty($PASSWORD)) {
 
 $account = new Basic('', '', $USERNAME, $PASSWORD);
 
-if ($account->login()) {
+if (!$account->hasUser()) {
+    header("Location: login.php?error=user_not_found");
+    exit;
+}
+
+$existingUser = Basic::load($account->getUserId());
+
+if ($existingUser->isDeleted()) {
+    header("Location: login.php?error=account_deleted");
+    exit;
+}
+
+if ($account->login($USERNAME, $PASSWORD)) {
     $_SESSION['user']      = $USERNAME;
     $_SESSION['user_id']   = $account->getUserId();
     $_SESSION['firstname'] = $account->getFirstname();
@@ -27,8 +39,9 @@ if ($account->login()) {
     $_SESSION['role']      = $account->getRole();
     $_SESSION['logged_in'] = true;
     header("Location: dashboard.php");
-} else {
-    $_SESSION['logged_in'] = false;
-    header("Location: login.php?error=invalid_credentials");
     exit;
 }
+
+$_SESSION['logged_in'] = false;
+header("Location: login.php?error=invalid_password");
+exit;
