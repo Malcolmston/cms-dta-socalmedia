@@ -38,6 +38,7 @@ class Admin extends Account
 
             if ($this->role !== Role::ADMIN) return false;
             if ($this->username !== $username) return false;
+            if ($this->isDeleted()) return false;
 
             return Account::verifyPassword($password, $this->password);
         } catch (Exception $e) {

@@ -38,6 +38,7 @@ class Basic extends Account
 
             if ($user->role !== Role::USER) return false;
             if ($user->username !== $username) return false;
+            if ($this->isDeleted()) return false;
 
             return Account::verifyPassword($password, $this->password);
         } catch (Exception $e) {
