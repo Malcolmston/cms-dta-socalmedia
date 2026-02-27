@@ -142,13 +142,28 @@ $success   = isset($_GET['success']);
                 </div>
             </div>
 
-<form method="POST" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
-    <label>Username</label>
-    <input type="text" value="<?php echo $USERNAME; ?>" readonly disabled>
-    <label>New Username</label>
-    <input type="text" name="new_username" required>
-    <input type="submit" name="change_username" value="Change Username">
-</form>
+            <!-- Account -->
+            <div id="tab-account" class="<?= $activeTab !== 'account' ? 'hidden' : '' ?>">
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-8">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-6">Account</h2>
+                    <form method="POST" action="<?= htmlspecialchars($_SERVER['PHP_SELF']) ?>" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Current username</label>
+                            <input type="text" disabled value="<?= htmlspecialchars($USERNAME) ?>"
+                                   class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm bg-gray-50 text-gray-400">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">New username</label>
+                            <input type="text" name="new_username" required
+                                   class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        </div>
+                        <button type="submit" name="change_username"
+                                class="w-full bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium py-2 rounded-lg transition-colors">
+                            Update username
+                        </button>
+                    </form>
+                </div>
+            </div>
 
 <form method="POST" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
     <label>New Password</label>
