@@ -17,6 +17,8 @@ abstract class Account
     protected string $username;
     protected string $password;
     protected ?string $deleted_at = null;
+    protected ?string $bio        = null;
+    protected ?string $image      = null;
 
     /**
      * Encrypts the given password using a secure hashing algorithm.
@@ -77,22 +79,24 @@ abstract class Account
      */
     public function getUser(): static
     {
-        $sql = "SELECT * FROM user WHERE id = ?";
+        $sql  = "SELECT u.*, ud.bio, ud.image FROM user u LEFT JOIN userDetail ud ON u.id = ud.user_id WHERE u.id = ? LIMIT 1";
         $stmt = $this->conn->prepare($sql);
         $stmt->bind_param("i", $this->id);
         $stmt->execute();
         $result = $stmt->get_result();
-        $row = $result->fetch_assoc();
+        $row    = $result->fetch_assoc();
         if ($row) {
-            $this->firstname = $row['firstname'];
-            $this->lastname  = $row['lastname'];
-            $this->username  = $row['username'];
-            $this->password  = $row['password'];
+            $this->firstname  = $row['firstname'];
+            $this->lastname   = $row['lastname'];
+            $this->username   = $row['username'];
+            $this->password   = $row['password'];
             $this->bday       = $row['bday'];
             $this->age        = $row['age'];
             $this->age_type   = $row['age_type'];
             $this->role       = Role::from($row['role']);
             $this->deleted_at = $row['deleted_at'];
+            $this->bio        = $row['bio']   ?? null;
+            $this->image      = $row['image'] ?? null;
         }
         return $this;
     }
@@ -117,6 +121,8 @@ abstract class Account
     public function getAgeType(): int       { return $this->age_type; }
     public function getUsername(): string   { return $this->username; }
     public function getRole(): Role         { return $this->role; }
+    public function getBio(): ?string       { return $this->bio; }
+    public function getImage(): ?string     { return $this->image; }
 
     /**
      * Checks if a user is associated with the current context.
@@ -186,6 +192,59 @@ abstract class Account
             $stmt = $this->conn->prepare($sql);
             $stmt->bind_param("sis", $newPassword, $this->id, $this->username);
             $stmt->execute();
+            return true;
+        } catch (Exception $e) {
+            return false;
+        }
+    }
+
+    /**
+     * Updates the user's bio in userDetail, inserting a row if one does not yet exist.
+     *
+     * @param string $bio The new bio text.
+     * @return bool Returns true on success, false on failure.
+     */
+    public function changeBio(string $bio): bool
+    {
+        try {
+            $sql  = "UPDATE userDetail SET bio = ? WHERE user_id = ?";
+            $stmt = $this->conn->prepare($sql);
+            $stmt->bind_param("si", $bio, $this->id);
+            $stmt->execute();
+            if ($stmt->affected_rows === 0) {
+                $sql  = "INSERT INTO userDetail (user_id, bio, location) VALUES (?, ?, ST_SRID(POINT(0, 0), 4326))";
+                $stmt = $this->conn->prepare($sql);
+                $stmt->bind_param("is", $this->id, $bio);
+                $stmt->execute();
+            }
+            $this->bio = $bio;
+            return true;
+        } catch (Exception $e) {
+            return false;
+        }
+    }
+
+    /**
+     * Updates the user's profile image in userDetail (stored as a base64 data URL),
+     * inserting a row if one does not yet exist.
+     *
+     * @param string $imageData Base64 data URL (e.g. "data:image/jpeg;base64,...").
+     * @return bool Returns true on success, false on failure.
+     */
+    public function changeImage(string $imageData): bool
+    {
+        try {
+            $sql  = "UPDATE userDetail SET image = ? WHERE user_id = ?";
+            $stmt = $this->conn->prepare($sql);
+            $stmt->bind_param("si", $imageData, $this->id);
+            $stmt->execute();
+            if ($stmt->affected_rows === 0) {
+                $sql  = "INSERT INTO userDetail (user_id, bio, location, image) VALUES (?, '', ST_SRID(POINT(0, 0), 4326), ?)";
+                $stmt = $this->conn->prepare($sql);
+                $stmt->bind_param("is", $this->id, $imageData);
+                $stmt->execute();
+            }
+            $this->image = $imageData;
             return true;
         } catch (Exception $e) {
             return false;
