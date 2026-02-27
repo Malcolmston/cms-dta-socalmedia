@@ -102,17 +102,45 @@ $success   = isset($_GET['success']);
             </nav>
         </div>
 
-<form method="POST" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
-    <label>First name</label>
-    <input type="text" value="<?php echo $account->getFirstname(); ?>" readonly disabled>
-    <label>Last name</label>
-    <input type="text" value="<?php echo $account->getLastname(); ?>" readonly disabled>
-    <label>New first name</label>
-    <input type="text" name="new_firstname" required>
-    <label>New last name</label>
-    <input type="text" name="new_lastname" required>
-    <input type="submit" name="change_name" value="Change Name">
-</form>
+        <!-- Tab panels -->
+        <div class="flex-1">
+
+            <!-- Profile -->
+            <div id="tab-profile" class="<?= $activeTab !== 'profile' ? 'hidden' : '' ?>">
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-8">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-6">Profile</h2>
+                    <form method="POST" action="<?= htmlspecialchars($_SERVER['PHP_SELF']) ?>" class="space-y-4">
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">First name</label>
+                                <input type="text" disabled value="<?= htmlspecialchars($account->getFirstname()) ?>"
+                                       class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm bg-gray-50 text-gray-400">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Last name</label>
+                                <input type="text" disabled value="<?= htmlspecialchars($account->getLastname()) ?>"
+                                       class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm bg-gray-50 text-gray-400">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">New first name</label>
+                                <input type="text" name="new_firstname" required
+                                       class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">New last name</label>
+                                <input type="text" name="new_lastname" required
+                                       class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            </div>
+                        </div>
+                        <button type="submit" name="change_name"
+                                class="w-full bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium py-2 rounded-lg transition-colors">
+                            Save changes
+                        </button>
+                    </form>
+                </div>
+            </div>
 
 <form method="POST" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
     <label>Username</label>
