@@ -58,8 +58,7 @@ $success   = isset($_GET['success']);
     <title>Dashboard</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
-<body>
-<h1>Dashboard</h1>
+<body class="min-h-screen bg-gray-100 p-6">
 
 <form method="POST" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
     <input type="submit" name="logout" value="Logout">
