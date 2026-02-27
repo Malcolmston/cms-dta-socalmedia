@@ -23,7 +23,7 @@ if (isset($_POST['logout'])) {
 
 if (isset($_POST['change_name'])) {
     $account->renameBy($_POST['new_firstname'], $_POST['new_lastname']);
-    header("Location: dashboard.php");
+    header("Location: dashboard.php?tab=profile&success=1");
     exit;
 }
 
