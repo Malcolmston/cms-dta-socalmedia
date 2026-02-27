@@ -48,6 +48,8 @@ if (isset($_POST['delete_account'])) {
     exit;
 }
 
+$activeTab = $_GET['tab'] ?? 'profile';
+$success   = isset($_GET['success']);
 ?>
 
 <!DOCTYPE html>
