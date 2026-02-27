@@ -60,9 +60,47 @@ $success   = isset($_GET['success']);
 </head>
 <body class="min-h-screen bg-gray-100 p-6">
 
-<form method="POST" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
-    <input type="submit" name="logout" value="Logout">
-</form>
+<div class="w-full max-w-4xl mx-auto">
+
+    <!-- Header -->
+    <div class="flex items-center justify-between mb-6">
+        <p class="text-sm text-gray-600">Signed in as <span class="font-medium text-gray-800"><?= htmlspecialchars($NAME) ?></span></p>
+        <form method="POST" action="<?= htmlspecialchars($_SERVER['PHP_SELF']) ?>">
+            <button type="submit" name="logout" class="text-sm text-gray-500 hover:text-gray-700 transition-colors">Sign out</button>
+        </form>
+    </div>
+
+    <?php if ($success): ?>
+        <div class="mb-6 rounded-lg bg-green-50 border border-green-200 px-4 py-3 text-green-700 text-sm">
+            Name updated successfully.
+        </div>
+    <?php endif; ?>
+
+    <div class="flex gap-6">
+
+        <!-- Vertical tabs -->
+        <div class="w-44 shrink-0">
+            <nav class="bg-white rounded-2xl shadow-sm border border-gray-200 p-2 flex flex-col gap-1">
+                <?php
+                $tabs = [
+                    'profile'  => 'Profile',
+                    'account'  => 'Account',
+                    'security' => 'Security',
+                    'danger'   => 'Danger Zone',
+                ];
+                foreach ($tabs as $key => $label):
+                    $isActive = $activeTab === $key;
+                    $base     = 'w-full text-left px-3 py-2 rounded-lg text-sm transition-colors';
+                    if ($key === 'danger') {
+                        $cls = $isActive ? "$base bg-red-50 text-red-600 font-medium" : "$base text-red-400 hover:bg-red-50 hover:text-red-600";
+                    } else {
+                        $cls = $isActive ? "$base bg-gray-100 text-gray-900 font-medium" : "$base text-gray-500 hover:bg-gray-50 hover:text-gray-700";
+                    }
+                ?>
+                    <button class="<?= $cls ?>" onclick="switchTab('<?= $key ?>')"><?= $label ?></button>
+                <?php endforeach; ?>
+            </nav>
+        </div>
 
 <form method="POST" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
     <label>First name</label>
