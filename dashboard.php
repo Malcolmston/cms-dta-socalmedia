@@ -165,11 +165,23 @@ $success   = isset($_GET['success']);
                 </div>
             </div>
 
-<form method="POST" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
-    <label>New Password</label>
-    <input type="password" name="new_password" required>
-    <input type="submit" name="change_password" value="Change Password">
-</form>
+            <!-- Security -->
+            <div id="tab-security" class="<?= $activeTab !== 'security' ? 'hidden' : '' ?>">
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-8">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-6">Security</h2>
+                    <form method="POST" action="<?= htmlspecialchars($_SERVER['PHP_SELF']) ?>" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">New password</label>
+                            <input type="password" name="new_password" required
+                                   class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        </div>
+                        <button type="submit" name="change_password"
+                                class="w-full bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium py-2 rounded-lg transition-colors">
+                            Update password
+                        </button>
+                    </form>
+                </div>
+            </div>
 
 <form method="POST" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
     <input type="submit" name="delete_account" value="Delete Account">
