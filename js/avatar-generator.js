@@ -275,29 +275,8 @@ $('#download').click(function() {
     reader.readAsDataURL(blob);
   }
 
-  async function setIcon(url) {
-    try {
-      const response = await fetch('/setIcon', {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ url }),
-        credentials: 'same-origin'
-      });
-
-      if (!response.ok) {
-        const { message } = await response.json();
-        console.error('Avatar update failed:', message);
-        alert('Failed to update avatar: ' + message);
-        return false;
-      }
-
-      console.log('Avatar updated successfully');
-      return true;
-    } catch (error) {
-      console.error('Error during avatar update:', error);
-      alert('Error updating avatar');
-      return false;
-    }
+  function setIcon(url) {
+    $.post('dashboard.php', { change_icon: 1, icon_data: url });
   }
 
   const svg = document.querySelector('#avatar svg');
@@ -308,7 +287,7 @@ $('#download').click(function() {
     renderCallback() {
       canvas.toBlob(blob => {
         blobToDataURL(blob, dataurl => {
-          setIcon(dataurl).catch(console.error);
+          setIcon(dataurl);
         });
       });
     }
