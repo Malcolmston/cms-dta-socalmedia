@@ -78,7 +78,7 @@ $successMessages = [
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="./css/style.css">
 </head>
 <body class="min-h-screen bg-gray-100 p-6">
 
@@ -144,7 +144,7 @@ $successMessages = [
 
                     <div class="flex-1">
                     <div class="flex items-center gap-5">
-                        <form method="POST" enctype="multipart/form-data" action="<?= $self ?>" class="flex-1">
+                        <form method="POST" enctype="multipart/form-data" action="<?= $self ?>" onsubmit="return false" class="flex-1">
 
                             <div id='avatar'>
                                 <svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='360px' height='360px' viewBox='0 0 360 360' E='xMidYMid meet'>
@@ -719,6 +719,15 @@ $successMessages = [
 <script src="./js/avatar-generator.js"></script>
 
 <script>
+    // Get the modal
+    var modal = document.getElementById('id01');
+    // When the user clicks anywhere outside of the modal, close it
+    window.onclick = function(event) {
+        if (event.target == modal) {
+            modal.style.display = "none";
+        }
+    }
+
     function switchTab(name) {
         ['profile', 'account', 'security', 'danger'].forEach(t => {
             document.getElementById('tab-' + t).classList.add('hidden');
