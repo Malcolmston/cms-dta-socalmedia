@@ -183,9 +183,45 @@ $success   = isset($_GET['success']);
                 </div>
             </div>
 
-<form method="POST" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
-    <input type="submit" name="delete_account" value="Delete Account">
-</form>
+            <!-- Danger Zone -->
+            <div id="tab-danger" class="<?= $activeTab !== 'danger' ? 'hidden' : '' ?>">
+                <div class="bg-white rounded-2xl shadow-sm border border-red-200 p-8">
+                    <h2 class="text-xl font-semibold text-red-600 mb-2">Danger Zone</h2>
+                    <p class="text-sm text-gray-500 mb-6">This will permanently deactivate your account.</p>
+                    <form method="POST" action="<?= htmlspecialchars($_SERVER['PHP_SELF']) ?>"
+                          onsubmit="return confirm('Are you sure? This cannot be undone.')">
+                        <button type="submit" name="delete_account"
+                                class="w-full bg-red-600 hover:bg-red-700 text-white text-sm font-medium py-2 rounded-lg transition-colors">
+                            Delete account
+                        </button>
+                    </form>
+                </div>
+            </div>
 
+        </div>
+    </div>
+</div>
+
+<script>
+    function switchTab(name) {
+        ['profile', 'account', 'security', 'danger'].forEach(t => {
+            document.getElementById('tab-' + t).classList.add('hidden');
+        });
+        document.getElementById('tab-' + name).classList.remove('hidden');
+
+        document.querySelectorAll('nav button').forEach(b => {
+            const isDanger = b.textContent.trim() === 'Danger Zone';
+            b.className = 'w-full text-left px-3 py-2 rounded-lg text-sm transition-colors ' +
+                (isDanger ? 'text-red-400 hover:bg-red-50 hover:text-red-600' : 'text-gray-500 hover:bg-gray-50 hover:text-gray-700');
+        });
+
+        const active = document.querySelector('[onclick="switchTab(\'' + name + '\')"]');
+        const isDanger = name === 'danger';
+        active.className = 'w-full text-left px-3 py-2 rounded-lg text-sm transition-colors font-medium ' +
+            (isDanger ? 'bg-red-50 text-red-600' : 'bg-gray-100 text-gray-900');
+
+        history.replaceState(null, '', '?tab=' + name);
+    }
+</script>
 </body>
 </html>
