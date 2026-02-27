@@ -225,26 +225,29 @@ abstract class Account
     }
 
     /**
-     * Updates the user's profile image in userDetail (stored as a base64 data URL),
+     * Updates the user's profile image in userDetail (stored as raw binary BLOB),
      * inserting a row if one does not yet exist.
      *
-     * @param string $imageData Base64 data URL (e.g. "data:image/jpeg;base64,...").
+     * @param string $binary Raw binary image data.
      * @return bool Returns true on success, false on failure.
      */
-    public function changeImage(string $imageData): bool
+    public function changeImage(string $binary): bool
     {
         try {
+            $null = null;
             $sql  = "UPDATE userDetail SET image = ? WHERE user_id = ?";
             $stmt = $this->conn->prepare($sql);
-            $stmt->bind_param("si", $imageData, $this->id);
+            $stmt->bind_param("bi", $null, $this->id);
+            $stmt->send_long_data(0, $binary);
             $stmt->execute();
             if ($stmt->affected_rows === 0) {
                 $sql  = "INSERT INTO userDetail (user_id, bio, location, image) VALUES (?, '', ST_SRID(POINT(0, 0), 4326), ?)";
                 $stmt = $this->conn->prepare($sql);
-                $stmt->bind_param("is", $this->id, $imageData);
+                $stmt->bind_param("ib", $this->id, $null);
+                $stmt->send_long_data(1, $binary);
                 $stmt->execute();
             }
-            $this->image = $imageData;
+            $this->image = $binary;
             return true;
         } catch (Exception $e) {
             return false;
