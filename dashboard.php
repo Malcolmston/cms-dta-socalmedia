@@ -62,6 +62,20 @@ if (isset($_POST['delete_account'])) {
     exit;
 }
 
+if (isset($_POST['change_icon']) && !empty($_POST['icon_data'])) {
+    $commaPos = strpos($_POST['icon_data'], ',');
+    if ($commaPos !== false) {
+        $binary = base64_decode(substr($_POST['icon_data'], $commaPos + 1));
+        if ($binary !== false && strlen($binary) > 0) {
+            $account->changeImage($binary);
+        }
+    }
+    header("Location: dashboard.php?tab=profile&success=image");
+    exit;
+}
+
+
+
 $activeTab = $_GET['tab'] ?? 'profile';
 $success   = $_GET['success'] ?? null;
 
@@ -132,19 +146,28 @@ $successMessages = [
 
                 <!-- Profile photo -->
                 <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
-
-                    <div class="flex gap-6 items-start">
-
-                    <div class="shrink-0">
-                        <h2 class="text-base font-semibold text-gray-800 mb-4">Profile photo</h2>
-                        <img src="<?= $account->getImage() ? 'image.php?user_id=' . $account->getId() : 'https://ui-avatars.com/api/?name=' . urlencode($NAME) . '&size=128&background=e2e8f0&color=475569' ?>"
+                    <h2 class="text-base font-semibold text-gray-800 mb-4">Profile photo</h2>
+                    <div class="flex items-center gap-4">
+                        <img id="profile-photo"
+                             src="<?= $account->getImage() ? 'image.php?user_id=' . $account->getId() : 'https://ui-avatars.com/api/?name=' . urlencode($NAME) . '&size=128&background=e2e8f0&color=475569' ?>"
                              alt="Profile photo"
                              class="w-20 h-20 rounded-full object-cover border border-gray-200 shrink-0">
+                        <form method="POST" enctype="multipart/form-data" action="<?= $self ?>" class="flex items-center gap-3">
+                            <input type="file" name="profile_image" accept="image/*"
+                                   class="text-sm text-gray-500 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-gray-100 file:text-gray-700 hover:file:bg-gray-200 cursor-pointer">
+                            <button type="submit" name="change_image"
+                                    class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-5 py-2 rounded-lg transition-colors whitespace-nowrap">
+                                Upload photo
+                            </button>
+                        </form>
                     </div>
+                </div>
 
-                    <div class="flex-1">
-                    <div class="flex items-center gap-5">
-                        <form method="POST" enctype="multipart/form-data" action="<?= $self ?>" onsubmit="return false" class="flex-1">
+                <!-- Avatar -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
+                    <h2 class="text-base font-semibold text-gray-800 mb-1">Avatar</h2>
+                    <p class="text-sm text-gray-400 mb-4">Customize your avatar and click "SAVE AVATAR" to set it as your profile photo.</p>
+                    <div id="avatar-wrapper">
 
                             <div id='avatar'>
                                 <svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='360px' height='360px' viewBox='0 0 360 360' E='xMidYMid meet'>
@@ -584,10 +607,6 @@ $successMessages = [
                                 </svg>
                             </div>
 
-                        </form>
-                    </div>
-                    </div>
-
                     </div>
                 </div>
 
@@ -719,15 +738,6 @@ $successMessages = [
 <script src="./js/avatar-generator.js"></script>
 
 <script>
-    // Get the modal
-    var modal = document.getElementById('id01');
-    // When the user clicks anywhere outside of the modal, close it
-    window.onclick = function(event) {
-        if (event.target == modal) {
-            modal.style.display = "none";
-        }
-    }
-
     function switchTab(name) {
         ['profile', 'account', 'security', 'danger'].forEach(t => {
             document.getElementById('tab-' + t).classList.add('hidden');
