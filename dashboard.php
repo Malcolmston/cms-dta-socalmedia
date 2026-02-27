@@ -70,7 +70,8 @@ if (isset($_POST['change_icon']) && !empty($_POST['icon_data'])) {
             $account->changeImage($binary);
         }
     }
-    header("Location: dashboard.php?tab=profile&success=image");
+    header('Content-Type: application/json');
+    echo json_encode(['success' => true]);
     exit;
 }
 
